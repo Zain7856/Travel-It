@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="packages.css">
+    <link rel="stylesheet" href="../../assets/css/global.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <title>Packages - Travel</title>
+</head>
+<body>
+    <main class="packages-container">
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">Travel Packages</h1>
+                <p class="hero-subtitle">Choose your perfect travel experience with our curated packages</p>
+            </div>
+        </section>
+
+        <!-- Package Types -->
+        <section class="package-types">
+            <div class="container">
+                <h2 class="section-title">Choose Your Package</h2>
+                <div class="package-cards">
+                    <!-- Economy Package -->
+                    <div class="package-card economy">
+                        <div class="package-header">
+                            <h3>Economy Package</h3>
+                            <div class="package-price">
+                                <span class="currency">$</span>
+                                <span class="amount">899</span>
+                                <span class="period">/ person</span>
+                            </div>
+                        </div>
+                        <div class="package-features">
+                            <div class="feature-item">
+                                <i class="fas fa-plane"></i>
+                                <span>Economy Class Flights</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-hotel"></i>
+                                <span>3-Star Hotel Accommodation</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-taxi"></i>
+                                <span>Airport to Hotel Transfer</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-exchange-alt"></i>
+                                <span>Currency Exchange - $6000</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-map-marked-alt"></i>
+                                <span>Basic City Tours</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline package-btn" data-package="economy">Select Economy</button>
+                    </div>
+
+                    <!-- Premium Package -->
+                    <div class="package-card premium">
+                        <div class="package-badge">Popular</div>
+                        <div class="package-header">
+                            <h3>Premium Package</h3>
+                            <div class="package-price">
+                                <span class="currency">$</span>
+                                <span class="amount">1299</span>
+                                <span class="period">/ person</span>
+                            </div>
+                        </div>
+                        <div class="package-features">
+                            <div class="feature-item">
+                                <i class="fas fa-plane"></i>
+                                <span>First Class Flights</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-hotel"></i>
+                                <span>4-Star Hotel Accommodation</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-car"></i>
+                                <span>Sedan Car (Destination Only)</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-exchange-alt"></i>
+                                <span>Currency Exchange - $8000</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-wifi"></i>
+                                <span>eSIM with 30GB Data</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-utensils"></i>
+                                <span>Daily Breakfast Included</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary package-btn" data-package="premium">Select Premium</button>
+                    </div>
+
+                    <!-- VIP Package -->
+                    <div class="package-card vip">
+                        <div class="package-badge">Best Value</div>
+                        <div class="package-header">
+                            <h3>VIP Package</h3>
+                            <div class="package-price">
+                                <span class="currency">$</span>
+                                <span class="amount">22000</span>
+                                <span class="period">/ person</span>
+                            </div>
+                        </div>
+                        <div class="package-features">
+                            <div class="feature-item">
+                                <i class="fas fa-crown"></i>
+                                <span>VIP Suite & Private Jet</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-hotel"></i>
+                                <span>5-Star Luxury Hotel</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-car-side"></i>
+                                <span>SUV with Private Driver (All Destinations)</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-exchange-alt"></i>
+                                <span>Currency Exchange - $30,000-$50,000</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-wifi"></i>
+                                <span>2 eSIMs with 50GB Each</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-utensils"></i>
+                                <span>All Meals Included</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-concierge-bell"></i>
+                                <span>24/7 Personal Concierge</span>
+                            </div>
+                        </div>
+                        <button class="btn package-btn" data-package="vip">Select VIP</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Destinations Section -->
+        <section class="destinations-section">
+            <div class="container">
+                <h2 class="section-title">Available Destinations</h2>
+                <div class="destinations-grid">
+                    <div class="destination-card" data-destination="paris">
+                        <div class="destination-image">
+                            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&h=400&fit=crop&auto=format" alt="Paris">
+                            <div class="destination-overlay">
+                                <span class="destination-badge">Popular</span>
+                            </div>
+                        </div>
+                        <div class="destination-info">
+                            <h3>Paris, France</h3>
+                            <p>The City of Light awaits with iconic landmarks and romantic atmosphere.</p>
+                            <div class="destination-meta">
+                                <span class="price">From $1,499</span>
+                                <span class="duration">7 days</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="destination-card" data-destination="dubai">
+                        <div class="destination-image">
+                            <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=600&h=400&fit=crop&auto=format" alt="Dubai">
+                            <div class="destination-overlay">
+                                <span class="destination-badge">Luxury</span>
+                            </div>
+                        </div>
+                        <div class="destination-info">
+                            <h3>Dubai Marina, UAE</h3>
+                            <p>Futuristic skyline and luxury shopping create an unforgettable desert oasis.</p>
+                            <div class="destination-meta">
+                                <span class="price">From $1,699</span>
+                                <span class="duration">5 days</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="destination-card" data-destination="santorini">
+                        <div class="destination-image">
+                            <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=600&h=400&fit=crop&auto=format" alt="Santorini">
+                            <div class="destination-overlay">
+                                <span class="destination-badge">Romantic</span>
+                            </div>
+                        </div>
+                        <div class="destination-info">
+                            <h3>Santorini, Greece</h3>
+                            <p>Whitewashed buildings and spectacular sunsets make this island magical.</p>
+                            <div class="destination-meta">
+                                <span class="price">From $1,399</span>
+                                <span class="duration">5 days</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="destination-card" data-destination="rome">
+                        <div class="destination-image">
+                            <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?q=80&w=1096&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Rome">
+                            <div class="destination-overlay">
+                                <span class="destination-badge">Historic</span>
+                            </div>
+                        </div>
+                        <div class="destination-info">
+                            <h3>Rome, Italy</h3>
+                            <p>Ancient history meets vibrant culture in the Eternal City.</p>
+                            <div class="destination-meta">
+                                <span class="price">From $1,299</span>
+                                <span class="duration">6 days</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="destination-card" data-destination="bali">
+                        <div class="destination-image">
+                            <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&h=400&fit=crop&auto=format" alt="Bali">
+                            <div class="destination-overlay">
+                                <span class="destination-badge">Tropical</span>
+                            </div>
+                        </div>
+                        <div class="destination-info">
+                            <h3>Bali, Indonesia</h3>
+                            <p>Tropical paradise with stunning beaches and rich cultural heritage.</p>
+                            <div class="destination-meta">
+                                <span class="price">From $999</span>
+                                <span class="duration">8 days</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="destination-card" data-destination="newyork">
+                        <div class="destination-image">
+                            <img src="https://images.unsplash.com/photo-1541336032412-2048a678540d?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="New York">
+                            <div class="destination-overlay">
+                                <span class="destination-badge">Urban</span>
+                            </div>
+                        </div>
+                        <div class="destination-info">
+                            <h3>New York City, USA</h3>
+                            <p>The city that never sleeps offers endless entertainment and culture.</p>
+                            <div class="destination-meta">
+                                <span class="price">From $1,199</span>
+                                <span class="duration">4 days</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="destination-card" data-destination="tokyo">
+                        <div class="destination-image">
+                            <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600&h=400&fit=crop&auto=format" alt="Tokyo">
+                            <div class="destination-overlay">
+                                <span class="destination-badge">Cultural</span>
+                            </div>
+                        </div>
+                        <div class="destination-info">
+                            <h3>Tokyo, Japan</h3>
+                            <p>Ancient traditions meet cutting-edge technology in this vibrant metropolis.</p>
+                            <div class="destination-meta">
+                                <span class="price">From $1,799</span>
+                                <span class="duration">6 days</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="destination-card" data-destination="london">
+                        <div class="destination-image">
+                            <img src="https://images.unsplash.com/photo-1529655683826-aba9b3e77383?q=80&w=1965&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="London">
+                            <div class="destination-overlay">
+                                <span class="destination-badge">Historic</span>
+                            </div>
+                        </div>
+                        <div class="destination-info">
+                            <h3>London, UK</h3>
+                            <p>Royal heritage and modern culture blend in this iconic capital city.</p>
+                            <div class="destination-meta">
+                                <span class="price">From $1,599</span>
+                                <span class="duration">5 days</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="destination-card" data-destination="sydney">
+                        <div class="destination-image">
+                            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop&auto=format" alt="Sydney">
+                            <div class="destination-overlay">
+                                <span class="destination-badge">Coastal</span>
+                            </div>
+                        </div>
+                        <div class="destination-info">
+                            <h3>Sydney, Australia</h3>
+                            <p>Stunning harbor views and beautiful beaches await down under.</p>
+                            <div class="destination-meta">
+                                <span class="price">From $1,899</span>
+                                <span class="duration">7 days</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="destination-card" data-destination="dubaimarina">
+                        <div class="destination-image">
+                            <img src="https://plus.unsplash.com/premium_photo-1697729914552-368899dc4757?q=80&w=2012&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Dubai Marina">
+                            <div class="destination-overlay">
+                                <span class="destination-badge">Modern</span>
+                            </div>
+                        </div>
+                        <div class="destination-info">
+                            <h3>Dubai, UAE</h3>
+                            <p>Ultra-modern architecture and luxury waterfront living experience.</p>
+                            <div class="destination-meta">
+                                <span class="price">From $1,799</span>
+                                <span class="duration">6 days</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="destination-card" data-destination="cairo">
+                        <div class="destination-image">
+                            <img src="https://images.unsplash.com/photo-1553913861-c0fddf2619ee?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Cairo">
+                            <div class="destination-overlay">
+                                <span class="destination-badge">Ancient</span>
+                            </div>
+                        </div>
+                        <div class="destination-info">
+                            <h3>Cairo, Egypt</h3>
+                            <p>Explore ancient pyramids and discover the mysteries of pharaohs.</p>
+                            <div class="destination-meta">
+                                <span class="price">From $1,499</span>
+                                <span class="duration">7 days</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="destination-card" data-destination="singapore">
+                        <div class="destination-image">
+                            <img src="https://images.unsplash.com/photo-1508964942454-1a56651d54ac?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Singapore">
+                            <div class="destination-overlay">
+                                <span class="destination-badge">Modern</span>
+                            </div>
+                        </div>
+                        <div class="destination-info">
+                            <h3>Singapore</h3>
+                            <p>Futuristic city-state with stunning architecture and diverse culture.</p>
+                            <div class="destination-meta">
+                                <span class="price">From $1,699</span>
+                                <span class="duration">5 days</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Ready to Book Your Dream Vacation?</h2>
+                    <p>Select a package and destination to get started with your booking.</p>
+                    <button class="btn btn-primary" id="btn-booking">Start Booking</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="packages.js"></script>
+</body>
+</html>

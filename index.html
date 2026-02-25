@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel - Premium Travel Platform</title>
+    <link rel="stylesheet" href="assets/css/global.css">
+    <style>
+        /* Premium Loading Screen Styles */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.3s ease;
+            overflow: hidden;
+        }
+
+        .loading-screen::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 80%, rgba(99, 102, 241, 0.1) 0%, transparent 50%);
+            animation: loadingPulse 4s ease-in-out infinite;
+        }
+
+        .loading-screen::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: conic-gradient(from 0deg at 50% 50%, rgba(99, 102, 241, 0.05) 0deg, rgba(139, 92, 246, 0.05) 90deg, rgba(99, 102, 241, 0.05) 180deg, rgba(99, 102, 241, 0.05) 270deg, rgba(99, 102, 241, 0.05) 360deg);
+            animation: loadingRotate 20s linear infinite;
+            opacity: 0.1;
+        }
+
+        @keyframes loadingPulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.05); }
+        }
+
+        @keyframes loadingRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-content {
+            text-align: center;
+            color: white;
+            animation: loadingFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes loadingFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite, spinnerGlow 3s ease-in-out infinite alternate;
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.4);
+            position: relative;
+        }
+
+        .loading-spinner::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.6) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: innerPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes innerPulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        @keyframes spinnerGlow {
+            from { box-shadow: 0 0 30px rgba(99, 102, 241, 0.4); }
+            to { box-shadow: 0 0 40px rgba(139, 92, 246, 0.6); }
+        }
+
+        .loading-text {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 4px 20px rgba(255, 255, 255, 0.3);
+            animation: textGlow 4s ease-in-out infinite alternate;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        @keyframes textGlow {
+            from { text-shadow: 0 4px 20px rgba(255, 255, 255, 0.3); }
+            to { text-shadow: 0 4px 20px rgba(255, 255, 255, 0.6); }
+        }
+
+        .loading-dots {
+            display: flex;
+            gap: 8px;
+            margin-top: 2rem;
+            justify-content: center;
+            animation: dotsFloat 2s ease-in-out infinite;
+        }
+
+        .loading-dots .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary);
+            animation: dotPulse 1.5s ease-in-out infinite;
+        }
+
+        .loading-dots .dot:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+
+        .loading-dots .dot:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes dotPulse {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        @keyframes dotsFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .visible {
+            opacity: 1;
+            pointer-events: auto;
+            transition: opacity 0.5s ease;
+        }
+
+        .main-content {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            transform: scale(0.95);
+        }
+
+        .visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .error-overlay {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(239, 68, 68, 0.95);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid #ef4444;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            z-index: 10000;
+            animation: slideIn 0.5s ease-out;
+            max-width: 300px;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-text">Loading Travel...</div>
+            <div class="loading-spinner"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="main-content">
+        <div style="text-align: center; padding: 50px;">
+            <h1>Welcome to Travel</h1>
+            <p>Your premium travel platform is loading...</p>
+        </div>
+    </div>
+
+    <script>
+        // Loading timeout functionality
+        let loadingTimeout;
+        const LOADING_TIMEOUT = 3000; // 3 seconds
+        const MAX_TIMEOUT = 10000; // 10 seconds maximum
+
+        function showLoading() {
+            document.getElementById('loadingScreen').classList.remove('hidden');
+            document.getElementById('mainContent').classList.remove('visible');
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingScreen').classList.add('hidden');
+            document.getElementById('mainContent').classList.add('visible');
+        }
+
+        function handleLoadingTimeout() {
+            console.log('Loading timeout reached - showing content');
+            hideLoading();
+        }
+
+        function handleMaxTimeout() {
+            console.log('Maximum loading time reached - forcing content display');
+            hideLoading();
+            // Optionally show error message
+            const errorDiv = document.createElement('div');
+            errorDiv.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #ef4444;
+                color: white;
+                padding: 10px 15px;
+                border-radius: 8px;
+                z-index: 10000;
+            `;
+            errorDiv.textContent = 'Loading took too long. Please refresh page.';
+            document.body.appendChild(errorDiv);
+            
+            // Remove error after 5 seconds
+            setTimeout(() => {
+                if (errorDiv.parentNode) {
+                    errorDiv.parentNode.removeChild(errorDiv);
+                }
+            }, 5000);
+        }
+
+        // Initialize loading
+        showLoading();
+
+        // Set timeout for normal loading
+        loadingTimeout = setTimeout(handleLoadingTimeout, LOADING_TIMEOUT);
+
+        // Set maximum timeout
+        setTimeout(handleMaxTimeout, MAX_TIMEOUT);
+
+        // Clear timeout if page loads successfully
+        window.addEventListener('load', () => {
+            clearTimeout(loadingTimeout);
+            console.log('Page loaded successfully');
+            
+            // Simulate content loading
+            setTimeout(() => {
+                hideLoading();
+                
+                // Redirect to home page after loading
+                setTimeout(() => {
+                    window.location.href = '/Pages/Home/home.html';
+                }, 500);
+            }, 1000);
+        });
+
+        // Handle page visibility change
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                // Page became visible again
+                console.log('Page became visible');
+            }
+        });
+
+        // Handle errors
+        window.addEventListener('error', (e) => {
+            console.error('Page loading error:', e);
+            clearTimeout(loadingTimeout);
+            hideLoading();
+        });
+    </script>
+</body>
+</html>

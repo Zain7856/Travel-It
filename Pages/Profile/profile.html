@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="../../assets/css/global.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <title>My Profile - Travel</title>
+</head>
+<body>
+    <main class="profile-container">
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">My Profile</h1>
+                <p class="hero-subtitle">Manage your account and bookings</p>
+            </div>
+        </section>
+
+        <!-- Profile Content -->
+        <section class="profile-content">
+            <div class="container">
+                <div class="profile-grid">
+                    <!-- User Info Card -->
+                    <div class="user-card">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-info">
+                            <h2 id="user-name">John Doe</h2>
+                            <p id="user-email">john.doe@example.com</p>
+                            <p class="member-since">Member since: <span id="member-date">January 2024</span></p>
+                        </div>
+                        <button class="btn btn-outline" id="btn-edit-profile">Edit Profile</button>
+                    </div>
+
+                    <!-- Bookings Section -->
+                    <div class="bookings-section">
+                        <div class="section-header">
+                            <h2>My Bookings</h2>
+                            <button class="btn btn-primary" id="btn-new-booking">New Booking</button>
+                        </div>
+                        
+                        <div class="bookings-list" id="bookings-list">
+                            <!-- Bookings will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Account Settings -->
+                <div class="settings-section">
+                    <h2>Account Settings</h2>
+                    <div class="settings-grid">
+                        <div class="setting-card">
+                            <div class="setting-icon">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <div class="setting-info">
+                                <h3>Notifications</h3>
+                                <p>Manage your notification preferences</p>
+                            </div>
+                            <button class="btn btn-outline">Configure</button>
+                        </div>
+                        
+                        <div class="setting-card">
+                            <div class="setting-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <div class="setting-info">
+                                <h3>Security</h3>
+                                <p>Update password and security settings</p>
+                            </div>
+                            <button class="btn btn-outline">Update</button>
+                        </div>
+                        
+                        <div class="setting-card">
+                            <div class="setting-icon">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <div class="setting-info">
+                                <h3>Payment Methods</h3>
+                                <p>Manage your payment options</p>
+                            </div>
+                            <button class="btn btn-outline">Manage</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Logout Section -->
+                <div class="logout-section">
+                    <button class="btn btn-outline" id="btn-logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Sign Out
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="profile.js"></script>
+</body>
+</html>
